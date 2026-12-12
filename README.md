@@ -15,8 +15,6 @@ a client or change board, or as CSV/JSON for your own tools.
 > **Your configurations never leave your computer.** FortiGate Auditor works entirely offline: it does
 > not upload, send or collect anything.
 
-<!-- Add a screenshot here, e.g. ![FortiGate Auditor](docs/screenshot.png) -->
-
 ---
 
 ## Contents
@@ -78,7 +76,7 @@ FortiGate Auditor reads the plain-text configuration file a FortiGate produces w
 
 ## Using the app
 
-1. **Add filesâ€¦** or **Add folderâ€¦** to choose backups (`.conf` / `.cfg`). You can also drag files onto
+1. **Add files** or **Add folder** to choose backups (`.conf` / `.cfg`). You can also drag files onto
    the .exe icon to open and audit them straight away.
 2. Click **Run audit** (or press **F5**).
 3. Click a finding to see its details:
