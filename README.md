@@ -73,7 +73,7 @@ FortiGate Auditor reads the plain-text configuration file a FortiGate produces w
 - **CLI:** run `show full-configuration` and save the output to a `.conf` file. This gives the most accurate
   results, because a normal backup leaves out settings that are at their default value.
 
-> âš ï¸ **Backups are sensitive.** They contain password hashes, pre-shared keys, certificates and your network
+> NOTE **Backups are sensitive.** They contain password hashes, pre-shared keys, certificates and your network
 > design. Store them securely, share reports rather than raw backups, and delete copies you no longer need.
 
 ## Using the app
