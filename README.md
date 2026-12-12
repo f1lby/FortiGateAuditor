@@ -116,19 +116,19 @@ and High only) and then export.
 
 | Area | IDs | Examples |
 |---|---|---|
-| Firmware | GEN-001 â€“ 003 | Out-of-support FortiOS branch (older than 7.2), reminder to confirm patch level |
-| System settings | GLB-001 â€“ 011 | Strong crypto disabled, legacy TLS, weak lockout, maintainer account, no login banner |
-| Password policy | PWD-001 â€“ 002 | No admin password policy, short minimum length |
-| Administrators | ADM-001 â€“ 005 | No trusted hosts, no MFA, default `admin` name, empty passwords |
-| Interfaces | IF-001 â€“ 003 | HTTP/Telnet admin, admin access or ping on internet-facing interfaces |
-| SNMP | SNMP-001 â€“ 006 | Default communities, SNMPv1/v2c, SNMPv3 without authentication or encryption |
+| Firmware | GEN-001 003 | Out-of-support FortiOS branch (older than 7.2), reminder to confirm patch level |
+| System settings | GLB-001 011 | Strong crypto disabled, legacy TLS, weak lockout, maintainer account, no login banner |
+| Password policy | PWD-001 002 | No admin password policy, short minimum length |
+| Administrators | ADM-001 005 | No trusted hosts, no MFA, default `admin` name, empty passwords |
+| Interfaces | IF-001 003 | HTTP/Telnet admin, admin access or ping on internet-facing interfaces |
+| SNMP | SNMP-001 006 | Default communities, SNMPv1/v2c, SNMPv3 without authentication or encryption |
 | Time and updates | NTP-001, UPD-001 | NTP sync disabled, scheduled FortiGuard updates off |
-| Logging | LOG-001 â€“ 003 | No remote logging, unencrypted syslog, implicit deny not logged |
-| SSL-VPN | SSLVPN-001 â€“ 005 | SSL-VPN enabled, legacy TLS, factory certificate, weak ciphers, long idle timeout |
-| IPsec VPN | IPSEC-001 â€“ 007 | Weak proposals and DH groups, IKEv1 aggressive mode with PSK, PFS disabled |
+| Logging | LOG-001 003 | No remote logging, unencrypted syslog, implicit deny not logged |
+| SSL-VPN | SSLVPN-001 005 | SSL-VPN enabled, legacy TLS, factory certificate, weak ciphers, long idle timeout |
+| IPsec VPN | IPSEC-001 007 | Weak proposals and DH groups, IKEv1 aggressive mode with PSK, PFS disabled |
 | Local users | USR-001 | Local VPN/firewall users without MFA |
-| Firewall policies | POL-001 â€“ 008 | Any-to-any rules, ALL services, logging off, no security profiles, disabled rules |
-| Virtual IPs | VIP-001 â€“ 002 | VIPs forwarding all ports, RDP/SMB/SSH/databases published to the internet |
+| Firewall policies | POL-001 008 | Any-to-any rules, ALL services, logging off, no security profiles, disabled rules |
+| Virtual IPs | VIP-001 002 | VIPs forwarding all ports, RDP/SMB/SSH/databases published to the internet |
 
 <details>
 <summary><strong>Full list of checks</strong></summary>
