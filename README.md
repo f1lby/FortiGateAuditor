@@ -55,7 +55,7 @@ a client or change board, or as CSV/JSON for your own tools.
 (Google Chrome is used if Edge is missing). Microsoft Word is only needed to *open* Word reports.
 
 > **Windows SmartScreen warning:** the .exe is not code-signed, so Windows may show *"Windows protected your
-> PC"* the first time it runs. Click **More info â†’ Run anyway** if you trust the download. You can check
+> PC"* the first time it runs. Click **More info Run anyway** if you trust the download. You can check
 > the file has not been altered by comparing its SHA-256 hash with the one published on the release page:
 >
 > ```powershell
@@ -66,7 +66,7 @@ a client or change board, or as CSV/JSON for your own tools.
 
 FortiGate Auditor reads the plain-text configuration file a FortiGate produces when you back it up.
 
-- **GUI:** click your admin name (top right) â†’ **Configuration â†’ Backup**, choose **Local PC**, and leave
+- **GUI:** click your admin name (top right) **Configuration ’ Backup**, choose **Local PC**, and leave
   **Encryption** turned off. Encrypted backups cannot be read.
 - **CLI:** run `show full-configuration` and save the output to a `.conf` file. This gives the most accurate
   results, because a normal backup leaves out settings that are at their default value.
