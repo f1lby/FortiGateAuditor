@@ -1,8 +1,7 @@
 # FortiGate Auditor
 
 V1.0 by F1lby (https://github.com/f1lby/), released under CC0 1.0 Universal.
-On start-up the app shows a splash screen with these details for 2 seconds. They also appear in the
-window's title bar and in the header at the top of the app, where the GitHub link can be clicked.
+
 
 Checks FortiGate (FortiOS) configuration backups for security weaknesses and explains how to fix each one.
 Files are analysed locally; nothing is sent anywhere.
