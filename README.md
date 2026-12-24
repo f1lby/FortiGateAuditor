@@ -1,195 +1,78 @@
 # FortiGate Auditor
 
-![Version](https://img.shields.io/badge/version-1.0-blue)
-![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-informational)
-![Licence](https://img.shields.io/badge/licence-CC0%201.0-lightgrey)
+V1.0 by F1lby (https://github.com/f1lby/), released under CC0 1.0 Universal.
+On start-up the app shows a splash screen with these details for 2 seconds. They also appear in the
+window's title bar and in the header at the top of the app, where the GitHub link can be clicked.
 
-**FortiGate Auditor** is a free Windows desktop app that checks FortiGate (FortiOS) configuration backups for
-security weaknesses and explains how to fix each one.
+Checks FortiGate (FortiOS) configuration backups for security weaknesses and explains how to fix each one.
+Files are analysed locally; nothing is sent anywhere.
 
-Open one or more `.conf` backups, click **Run audit**, and get a prioritised list of findings. Each finding
-has a plain-language description, the risk, step-by-step remediation with CLI examples, and links to the
-relevant Fortinet documentation and PSIRT advisories. Export the results as a Word, PDF or HTML report for
-a client or change board, or as CSV/JSON for your own tools.
+## Use the app
 
-> **Your configurations never leave your computer.** FortiGate Auditor works entirely offline: it does
-> not upload, send or collect anything.
+Run `dist\FortiGateAuditor.exe` (no install, no Python needed). It is a single file you can copy anywhere.
 
----
+1. **Add files...** or **Add folder...** to pick `.conf` backups. You can also drag files onto the .exe icon.
+2. **Run audit** (F5).
+3. Click a finding. The Details panel shows:
+   - **At a glance:** a short description, risk and remediation.
+   - **On this device:** the device, location in the config and the evidence found.
+   - **Description, Risk, Remediation:** detailed explanations, with CLI examples.
+   - **More information:** clickable links to Fortinet documentation, community articles and PSIRT advisories.
 
-## Contents
+   The coloured buttons toggle severities; the search box filters.
+4. **Export report** (menu) saves the findings currently shown as:
+   - **HTML**, **Word (.docx)** or **PDF**: an overview, a summary table per device (short description, risk
+     and remediation), then a detailed section per finding with CLI examples and clickable Fortinet links.
+   - **CSV** (opens in Excel), **JSON** or **text**: the same fields, for spreadsheets and other tools.
 
-- [Features](#features)
-- [Download and run](#download-and-run)
-- [Getting a configuration backup](#getting-a-configuration-backup)
-- [Using the app](#using-the-app)
-- [Reports](#reports)
-- [What is checked](#what-is-checked)
-- [Command line](#command-line)
-- [Building from source](#building-from-source)
-- [Limitations](#limitations)
-- [Licence](#licence)
+   **Copy finding** copies the full detail of one finding.
 
----
+   PDFs are made by printing the report with Microsoft Edge (built into Windows) in the background; Chrome is
+   used if Edge is missing. Word files are built directly, so Word is only needed to open them.
 
-## Features
+Shortcuts: Ctrl+O add files, F5 run, Ctrl+F search, Ctrl+E export (choose the type in the save dialog).
 
-- **58 security checks** across firmware, administrative access, encryption, interfaces, firewall policies,
-  VIPs, SSL-VPN, IPsec, SNMP, logging, NTP, FortiGuard updates and local users.
-- **Five severity levels** (Critical, High, Medium, Low, Info) with colour coding and one-click filters.
-- **Explanations for every finding:** a short summary, a detailed description, the risk, and remediation
-  with FortiOS CLI examples.
-- **Links to Fortinet resources:** admin guides, hardening guides, community technical tips and PSIRT
-  advisories for well-known vulnerabilities.
-- **Multi-device and multi-VDOM:** audit many backups at once; VDOM configurations are understood.
-- **Reports in six formats:** HTML, Word (.docx), PDF, CSV (Excel), JSON and plain text.
-- **Search and filter** findings, then export only what you are looking at.
-- **Single portable .exe:** no installer, no Python, no admin rights needed.
+## Command line
 
-## Download and run
+`fortigate_audit.py` is the same engine without the window:
 
-1. Download `FortiGateAuditor.exe` from the [latest release](../../releases/latest).
-2. Double-click it. A splash screen shows for two seconds, then the app opens.
+    python fortigate_audit.py backup.conf
+    python fortigate_audit.py *.conf --format csv -o findings.csv --min-severity medium
+    python fortigate_audit.py fw.conf --fail-on high      # exit code 1 if any high/critical
+    python fortigate_audit.py fw.conf --brief             # short fields only, no detailed text or links
+    python fortigate_audit.py *.conf -o audit.docx        # Word report (format taken from the extension)
+    python fortigate_audit.py *.conf -o audit.pdf         # PDF report (needs Edge or Chrome)
+    python fortigate_audit.py *.conf -f html -o audit     # HTML report; the extension is added
 
-**Requirements:** Windows 10 or 11 (64-bit). PDF export uses Microsoft Edge, which is built into Windows
-(Google Chrome is used if Edge is missing). Microsoft Word is only needed to *open* Word reports.
+`--format` accepts text, json, csv, html, docx and pdf. If it is left out, the format follows the `-o` file
+extension (text when printing to the screen).
 
-> **Windows SmartScreen warning:** the .exe is not code-signed, so Windows may show *"Windows protected your
-> PC"* the first time it runs. Click **More info Run anyway** if you trust the download. You can check
-> the file has not been altered by comparing its SHA-256 hash with the one published on the release page:
->
-> ```powershell
-> Get-FileHash .\FortiGateAuditor.exe -Algorithm SHA256
-> ```
+## Files
 
-## Getting a configuration backup
-
-FortiGate Auditor reads the plain-text configuration file a FortiGate produces when you back it up.
-
-- **GUI:** click your admin name (top right) **Configuration ’ Backup**, choose **Local PC**, and leave
-  **Encryption** turned off. Encrypted backups cannot be read.
-- **CLI:** run `show full-configuration` and save the output to a `.conf` file. This gives the most accurate
-  results, because a normal backup leaves out settings that are at their default value.
-
-> NOTE **Backups are sensitive.** They contain password hashes, pre-shared keys, certificates and your network
-> design. Store them securely, share reports rather than raw backups, and delete copies you no longer need.
-
-## Using the app
-
-1. **Add files** or **Add folder** to choose backups (`.conf` / `.cfg`). You can also drag files onto
-   the .exe icon to open and audit them straight away.
-2. Click **Run audit** (or press **F5**).
-3. Click a finding to see its details:
-   - **At a glance:** a one-line description, risk and remediation.
-   - **On this device:** the device, where in the configuration the issue is, and the evidence found.
-   - **Description, Risk, Remediation:** the full explanation, with CLI examples.
-   - **More information (Fortinet):** clickable links to Fortinet documentation and advisories.
-4. Use the coloured severity buttons and the search box to narrow the list.
-5. Choose **Export report** to save the findings shown, or **Copy finding** to copy one finding to the
-   clipboard.
-
-| Shortcut | Action |
+| File | Purpose |
 |---|---|
-| `Ctrl+O` | Add files |
-| `F5` | Run audit |
-| `Ctrl+F` | Search findings |
-| `Ctrl+E` | Export report |
-| `Delete` | Remove the selected file (in the file list) |
+| `fortigate_audit.py` | Parser, checks, command line and text/CSV/JSON output |
+| `fortigate_reports.py` | HTML, Word (.docx) and PDF reports (standard library only) |
+| `fortigate_kb.py` | Knowledge base: short and detailed description, risk, remediation and Fortinet links for every check |
+| `fortigate_audit_gui.py` | The Windows app (tkinter) |
+| `make_icon.py`, `fortiaudit.ico` | Generates the app icon |
+| `build_exe.ps1` | Rebuilds `dist\FortiGateAuditor.exe` |
+| `samples\` | Two invented test configs (not real devices) |
+| `tests\` | Smoke tests for the GUI and the built .exe; `kb_check.py` checks every check ID has complete text and links; `pdf_to_png.ps1` renders PDF pages for a visual check |
 
-## Reports
+## Rebuild the .exe
 
-Every report contains only the findings currently shown, so you can filter first (for example, Critical
-and High only) and then export.
+Needs Python 3.9+ with tkinter, and PyInstaller (`python -m pip install pyinstaller`). Then:
 
-| Format | Best for | Contents |
-|---|---|---|
-| **Word (.docx)** | Client reports you want to edit or brand | Overview of all devices, a summary table per device, then a detailed section per finding with CLI examples and clickable links. Page numbers in the footer. |
-| **PDF** | Sharing a finished, read-only report | The same layout as the HTML report, on A4 pages. |
-| **HTML** | Viewing in a browser or attaching to a ticket | A single self-contained file with links from the summary to each finding. |
-| **CSV** | Excel, trackers and remediation plans | One row per finding with every field, including the reference links. |
-| **JSON** | Scripts and other tools | All findings and device details in a structured form. |
-| **Text** | Quick notes or email | A plain-text version of the full report. |
+    .\build_exe.ps1
 
-## What is checked
+## Limitations
 
-| Area | IDs | Examples |
-|---|---|---|
-| Firmware | GEN-001 003 | Out-of-support FortiOS branch (older than 7.2), reminder to confirm patch level |
-| System settings | GLB-001 011 | Strong crypto disabled, legacy TLS, weak lockout, maintainer account, no login banner |
-| Password policy | PWD-001 002 | No admin password policy, short minimum length |
-| Administrators | ADM-001 005 | No trusted hosts, no MFA, default `admin` name, empty passwords |
-| Interfaces | IF-001 003 | HTTP/Telnet admin, admin access or ping on internet-facing interfaces |
-| SNMP | SNMP-001 006 | Default communities, SNMPv1/v2c, SNMPv3 without authentication or encryption |
-| Time and updates | NTP-001, UPD-001 | NTP sync disabled, scheduled FortiGuard updates off |
-| Logging | LOG-001 003 | No remote logging, unencrypted syslog, implicit deny not logged |
-| SSL-VPN | SSLVPN-001 005 | SSL-VPN enabled, legacy TLS, factory certificate, weak ciphers, long idle timeout |
-| IPsec VPN | IPSEC-001 007 | Weak proposals and DH groups, IKEv1 aggressive mode with PSK, PFS disabled |
-| Local users | USR-001 | Local VPN/firewall users without MFA |
-| Firewall policies | POL-001 008 | Any-to-any rules, ALL services, logging off, no security profiles, disabled rules |
-| Virtual IPs | VIP-001 002 | VIPs forwarding all ports, RDP/SMB/SSH/databases published to the internet |
-
-<details>
-<summary><strong>Full list of checks</strong></summary>
-
-| ID | Check |
-|---|---|
-| GEN-001 | Firmware version not found |
-| GEN-002 | FortiOS branch may be out of support |
-| GEN-003 | Confirm firmware is fully patched |
-| GLB-001 | Long admin idle timeout |
-| GLB-002 | Strong cryptography disabled |
-| GLB-003 | Legacy TLS allowed on the admin GUI |
-| GLB-004 | Legacy TLS minimum version |
-| GLB-005 | HTTP admin is not redirected to HTTPS |
-| GLB-006 | Weak admin lockout settings |
-| GLB-007 | Maintainer account enabled |
-| GLB-008 | No pre-login warning banner |
-| GLB-009 | Private data encryption disabled |
-| GLB-010 | Static-key ciphers allowed |
-| GLB-011 | Admin services on default ports |
-| PWD-001 | Admin password policy not enforced |
-| PWD-002 | Short minimum password length |
-| ADM-001 | Admin login allowed from any address |
-| ADM-002 | Admin account without MFA |
-| ADM-003 | Admin account may have no password |
-| ADM-004 | Default 'admin' account name in use |
-| ADM-005 | Admin MFA depends on remote server |
-| IF-001 | Cleartext admin protocol enabled |
-| IF-002 | Admin access on an internet-facing interface |
-| IF-003 | Ping allowed on an internet-facing interface |
-| SNMP-001 | Default or guessable SNMP community |
-| SNMP-002 | SNMP community not restricted to hosts |
-| SNMP-003 | SNMPv1/v2c in use |
-| SNMP-004 | SNMPv3 user without authentication |
-| SNMP-005 | Weak SNMPv3 algorithms |
-| SNMP-006 | SNMPv3 user without encryption |
-| NTP-001 | NTP synchronisation disabled |
-| UPD-001 | Scheduled FortiGuard updates disabled |
-| LOG-001 | No remote logging configured |
-| LOG-002 | Syslog sent unencrypted |
-| LOG-003 | Implicit deny traffic not logged |
-| SSLVPN-001 | SSL-VPN enabled |
-| SSLVPN-002 | SSL-VPN allows legacy TLS |
-| SSLVPN-003 | SSL-VPN uses the factory certificate |
-| SSLVPN-004 | SSL-VPN allows weak ciphers |
-| SSLVPN-005 | Long SSL-VPN idle timeout |
-| IPSEC-001 | Weak IKE phase 1 proposals |
-| IPSEC-002 | Weak Diffie-Hellman groups (phase 1) |
-| IPSEC-003 | IKEv1 aggressive mode with pre-shared key |
-| IPSEC-004 | IKEv1 in use |
-| IPSEC-005 | Weak IPsec phase 2 proposals |
-| IPSEC-006 | Perfect forward secrecy disabled |
-| IPSEC-007 | Weak Diffie-Hellman groups (phase 2) |
-| USR-001 | Local users without MFA |
-| POL-001 | Any-to-any allow policy |
-| POL-002 | All services allowed from any internet source |
-| POL-003 | Policy allows ALL services |
-| POL-004 | Policy allows any source to any destination |
-| POL-005 | Logging disabled on allow policy |
-| POL-006 | Internet traffic without security profiles |
-| POL-007 | Policy uses the 'any' interface |
-| POL-008 | Disabled policies present |
-| VIP-001 | VIP forwards all ports |
-| VIP-002 | Sensitive service published to the internet |
-
-</details>
+- FortiOS omits default settings, so missing settings are assumed to be FortiOS 7.x defaults.
+  Export with `show full-configuration` for the most accurate results.
+- Internet-facing interfaces are recognised by `role wan`, names starting with "wan" and SD-WAN members.
+- No policy shadowing analysis, address-group expansion or local-in policy checks.
+- The .exe is unsigned, so Windows SmartScreen or endpoint protection may warn the first time it runs.
+- Reference links were checked in December 2026. Fortinet reorganises its documentation from time to time,
+  so re-check links before sending a report to a client. CLI examples are illustrative: adapt them to the
+  device and test changes in a maintenance window.
